@@ -4,6 +4,21 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.secondsighttechnologies.com",
+          },
+        ],
+        destination: "https://secondsighttechnologies.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
