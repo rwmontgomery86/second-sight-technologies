@@ -30,7 +30,9 @@
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.2.6",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource/league-gothic": "^5.2.8",
+    "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^2.0.1",
     "motion": "^12.42.2",
     "next": "^16.2.10",

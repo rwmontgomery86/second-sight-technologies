@@ -11,7 +11,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || fallbackUrl).replace(
 export const siteConfig = {
   name: "Second Sight Technologies",
   description:
-    "Second Sight Technologies designs and builds web apps, iOS apps, internal tools, and focused websites for small businesses.",
+    "Second Sight Technologies is a small studio that designs and builds custom websites, web apps and iOS apps for small businesses.",
   url: siteUrl,
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@secondsighttechnologies.com",
 } as const;

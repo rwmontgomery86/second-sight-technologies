@@ -1,21 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { siteConfig } from "@/lib/site";
-import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
-import "@fontsource/league-gothic/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Second Sight Technologies | Web, iOS, and useful tools",
+    default: "Second Sight Technologies — Custom websites and apps",
     template: "%s | Second Sight Technologies",
   },
   description: siteConfig.description,
   alternates: { canonical: "/" },
   openGraph: {
     title: "Second Sight Technologies",
-    description: "Digital products, clearly imagined.",
+    description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
@@ -24,7 +22,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Second Sight Technologies",
-    description: "Digital products, clearly imagined.",
+    description: siteConfig.description,
   },
 };
 
@@ -32,12 +30,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f8f3e8",
+  themeColor: "#fcf9f8",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         {children}
         <Analytics />

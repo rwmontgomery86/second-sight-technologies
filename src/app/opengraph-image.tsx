@@ -1,50 +1,73 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
-export const alt = "Second Sight Technologies, digital products clearly imagined";
+export const alt = "Second Sight Technologies — Small business. Big ideas.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const desk = await readFile(path.join(process.cwd(), "src/studio/desk.png"));
+  const mark = await readFile(
+    path.join(process.cwd(), "public/images/mark.png"),
+  );
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        background: "#fcf9f8",
+        color: "#0e0c0c",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          background: "#f8f3e8",
-          color: "#10283f",
-          fontFamily: "Arial, sans-serif",
-          position: "relative",
-          overflow: "hidden",
+          alignItems: "center",
+          fontSize: 32,
+          letterSpacing: -1,
+          marginBottom: 32,
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(#b9c0c6 1px, transparent 1px), linear-gradient(90deg, #b9c0c6 1px, transparent 1px)",
-            backgroundSize: "80px 80px",
-            opacity: 0.38,
-          }}
+        <img
+          width={40}
+          height={42}
+          alt=""
+          src={"data:image/png;base64," + mark.toString("base64")}
         />
-        <div style={{ display: "flex", flexDirection: "column", padding: "70px", width: "74%" }}>
-          <div style={{ color: "#124ee8", fontSize: 22, letterSpacing: 6, marginBottom: 68 }}>
-            INDEPENDENT PRODUCT STUDIO · WEB + IOS
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 108, lineHeight: 0.82, fontWeight: 800, letterSpacing: -6 }}>
-            <span>SECOND SIGHT</span>
-            <span>TECHNOLOGIES</span>
-          </div>
-          <div style={{ fontSize: 35, marginTop: 44 }}>Digital products, clearly imagined.</div>
-        </div>
-        <div style={{ position: "absolute", right: -50, top: 55, width: 500, height: 500, border: "4px solid #124ee8", borderRadius: "50%" }} />
-        <div style={{ position: "absolute", right: 75, top: 180, width: 250, height: 250, border: "2px solid #f14f38", borderRadius: "50%" }} />
-        <div style={{ position: "absolute", right: 197, top: 90, width: 2, height: 430, background: "#124ee8" }} />
-        <div style={{ position: "absolute", right: -20, top: 304, width: 440, height: 2, background: "#124ee8" }} />
+        <span style={{ marginLeft: 16 }}>Second Sight Technologies</span>
       </div>
-    ),
+      <img
+        width={680}
+        height={274}
+        alt=""
+        src={"data:image/png;base64," + desk.toString("base64")}
+      />
+      <div
+        style={{
+          display: "flex",
+          fontSize: 92,
+          letterSpacing: -4,
+          marginTop: 32,
+        }}
+      >
+        Small business. Big ideas<span style={{ color: "#dd360e" }}>.</span>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          fontSize: 35,
+          color: "#504c4a",
+          marginTop: 24,
+        }}
+      >
+        We design and build custom websites and apps.
+      </div>
+    </div>,
     size,
   );
 }
