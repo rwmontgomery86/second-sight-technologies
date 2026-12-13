@@ -218,6 +218,47 @@ nav a,
     linear-gradient(transparent, black 3%, black 97%, transparent);
   mask-composite: intersect;
 }
+.desk-motion {
+  position: absolute;
+  pointer-events: none;
+}
+.motion-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #716c67;
+  font-size: 16px;
+  z-index: 1;
+  transition:
+    opacity 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+@media (hover: hover) {
+  .motion-toggle {
+    opacity: 0;
+  }
+  .drawing:hover .motion-toggle,
+  .motion-toggle:focus-visible {
+    opacity: 1;
+  }
+  .motion-toggle:hover {
+    background: #f2ece8;
+    color: var(--ink);
+  }
+}
+@media (hover: none) {
+  .motion-toggle {
+    right: -8px;
+    top: -12px;
+    font-size: 14px;
+  }
+}
 .screen {
   position: absolute;
   left: 32.4%;

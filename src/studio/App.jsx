@@ -6,6 +6,7 @@ import { projects, process } from "./projects";
 import { Brand, Header, Icon, Modal } from "./ui";
 import { Inquiry } from "./Inquiry";
 import { emptyInquiry } from "./contact.js";
+import { DeskMotion } from "./DeskMotion";
 
 function Home() {
   const [preview, setPreview] = useState(null);
@@ -24,6 +25,7 @@ function Home() {
             height="274"
             fetchPriority="high"
           />
+          <DeskMotion preview={Boolean(preview)} />
           {projects.map((p) => (
             <Image
               unoptimized
